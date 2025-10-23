@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Mini Integral (Pyodide + SymPy)</title>
+  <link rel="stylesheet" href="styles.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+</head>
+<body>
+  <h1>Mini Double-Integral (Separable) — Pyodide/SymPy</h1>
+
+  <div class="box">
+    <div class="row">
+      <label for="fx">f(x):</label>
+      <input id="fx" value="cos(2*x)" class="mono">
+      <span class="hint">Allowed: + − * / ^, sin, cos, exp, integers, decimals</span>
+    </div>
+
+    <div class="row">
+      <label>x bounds:</label>
+      <div>
+        <input id="xa" value="0" class="mono" size="10"> to
+        <input id="xb" value="6" class="mono" size="10">
+        <span class="hint">Use <code>inf</code>, <code>-inf</code> for ±∞</span>
+      </div>
+    </div>
+
+    <hr>
+
+    <div class="row">
+      <label for="gy">g(y):</label>
+      <input id="gy" value="y^2" class="mono">
+    </div>
+
+    <div class="row">
+      <label>y bounds:</label>
+      <div>
+        <input id="ya" value="-inf" class="mono" size="10"> to
+        <input id="yb" value="0" class="mono" size="10">
+      </div>
+    </div>
+
+    <div class="row">
+      <label></label>
+      <button id="go" disabled>Compute</button>
+      <span id="status" class="status">Loading Python (Pyodide + SymPy)…</span>
+    </div>
+  </div>
+
+  <div id="out" class="out"></div>
+
+  <!-- Entry: ES module -->
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
